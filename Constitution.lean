@@ -1,0 +1,9 @@
+import Constitution.Fonte
+import Constitution.Basic
+import Constitution.Apoio
+import Constitution.Art60
+import Constitution.Principles
+import Constitution.Rights.Prisao
+import Constitution.CrossRef
+import Constitution.Issues
+import Constitution.AxiomAudit
