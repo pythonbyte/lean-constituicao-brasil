@@ -15,6 +15,7 @@ open Constitution.Art60
 open Constitution.Apoio
 open Constitution.CrossRef
 open Constitution.Rights.Prisao
+open Constitution.ADCT.Art140
 
 /--
 `antinomiaAparente`: duas regras, sob uma identificação explícita, não têm
@@ -125,6 +126,36 @@ def achados : List Achado := [
     tipo := .cobertura
     teorema := ``citacoesDoArtigo32NaoEstaoFormalizadas
     resumo := "As citações aos arts. 77 e 27 estão no texto e os destinos não foram formalizados. As âncoras foram vistas na página. Não se trata de revogação." },
+  { codigo := "CON-ADCT-140-PASSOS"
+    dispositivo := "ADCT art. 140, § 2º"
+    tipo := .consistencia
+    teorema := ``passosDeUmTercoSomamAIntegralidade
+    resumo := "De 2027 a 2029 são três exercícios. Os passos de um terço somam o inteiro. 2028 vale dois terços porque soma dois passos; o parágrafo não imprime esse numeral." },
+  { codigo := "CON-ADCT-140-VIG"
+    dispositivo := "ADCT art. 140, § 2º, e EC n.º 142, art. 6º"
+    tipo := .consistencia
+    teorema := ``vigenciaDaEmendaNaoAntecipaOCaput
+    resumo := "A publicação é de 3.12.2026. Nesse exercício a proporção do caput é zero, e o superávit apurado em 31 de dezembro de 2026 alimenta a destinação de 2027. Uma rampa começada em 2026 já estaria cheia em 2028." },
+  { codigo := "CON-ADCT-140-REF"
+    dispositivo := "ADCT art. 140 e CF/88 art. 144, §§ 11 e 12"
+    tipo := .consistencia
+    teorema := ``citacoesDoArt140EstaoFormalizadas
+    resumo := "As citações ao § 11 e ao § 12 do art. 144 estão formalizadas, como a vigência do art. 6º da EC n.º 142. A Lei nº 12.351 e o na forma da lei do § 11 são remissões externas." },
+  { codigo := "AMB-ADCT-140-FUNDOS"
+    dispositivo := "ADCT art. 140, caput e § 1º, e CF/88 art. 144, § 12"
+    tipo := .ambiguidade
+    teorema := ``leiturasDaPartilhaDivergem
+    resumo := "O caput não reparte o montante entre os dois fundos do § 11. Com a mesma exclusão de despesas do inciso II, duas cotas que fecham o montante transferem 15 e 20. Sem exclusão, as duas transferem a metade." },
+  { codigo := "AMB-144-MUN"
+    dispositivo := "CF/88 art. 144, §§ 11 e 12"
+    tipo := .ambiguidade
+    teorema := ``paragrafo12NaoNomeiaMunicipio
+    resumo := "O § 11 admite distribuir recursos a Municípios. A transferência obrigatória do § 12 nomeia Estados e o Distrito Federal." },
+  { codigo := "AMB-ADCT-140-ARR"
+    dispositivo := "ADCT art. 140, caput"
+    tipo := .ambiguidade
+    teorema := ``leiturasDeArredondamentoDivergem
+    resumo := "O texto não traz regra de arredondamento. Para o superávit de uma unidade em 2029, a fração exata é 10%, o piso inteiro é 0 e o teto inteiro é 1, acima dos 10%." },
   { codigo := "REF-FIXTURE"
     dispositivo := "fixture art. 999"
     tipo := .fixture
@@ -132,7 +163,7 @@ def achados : List Achado := [
     resumo := "O verificador marca como ausente do recorte um alvo inventado. Isso não é achado sobre a Constituição." }
 ]
 
-theorem catalogoNaoVazio : achados.length = 18 := rfl
+theorem catalogoNaoVazio : achados.length = 24 := rfl
 
 /-- Nomes que a auditoria e o catálogo precisam continuar enxergando. -/
 def teoremasCitados : List Lean.Name :=

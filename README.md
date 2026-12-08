@@ -69,6 +69,7 @@ Elas não entram no campo `texto`.
 | `Constitution.Art60` | Art. 60, incisos I a III e §§ 1º a 5º |
 | `Constitution.Principles` | Arts. 1º a 4º |
 | `Constitution.Rights.Prisao` | Art. 5º, caput, LXI e LXII |
+| `Constitution.ADCT.Art140` | ADCT, art. 140, caput e §§ 1º e 2º; art. 144, §§ 11 e 12; art. 6º da EC n.º 142 |
 | `Constitution.Apoio` | Arts. 14 (caput e I–III), 18 (caput e § 1º), 32 (caput a § 3º), 45, 46, 47 e 57 (caput) |
 | `Constitution.CrossRef` | Remissões e o verificador de destino |
 | `Constitution.Issues` | Catálogo dos teoremas que merecem leitura jurídica |
@@ -145,6 +146,25 @@ o verificador.
   leituras externas (`imediatamenteNaoFixaPrazo`, `leiturasNumericasDeImediataDivergem`).
 - **Art. 32, §§ 2º e 3º.** Citam os arts. 77 e 27. As âncoras foram vistas; os
   artigos não foram formalizados (`citacoesDoArtigo32NaoEstaoFormalizadas`).
+- **ADCT, art. 140, § 2º.** Três passos de um terço, de 2027 a 2029, somam o
+  inteiro. O parágrafo não imprime "dois terços": 2028 é a soma de dois passos
+  (`passosDeUmTercoSomamAIntegralidade`).
+- **Publicação e exercício.** A EC n.º 142 entra em vigor em 3.12.2026. Nesse
+  exercício a proporção do caput é zero; o superávit de 31 de dezembro de 2026
+  é a base da destinação de 2027. Começar a rampa em 2026 encheria o coeficiente
+  já em 2028 (`vigenciaDaEmendaNaoAntecipaOCaput`).
+- **Citações do art. 140.** Os §§ 11 e 12 do art. 144 e o art. 6º da emenda
+  estão no recorte. A Lei nº 12.351 não tem artigo citado
+  (`citacoesDoArt140EstaoFormalizadas`).
+- **Cota dos fundos.** O caput não reparte o montante entre os dois fundos do
+  § 11. Com exclusão de 30 sobre o montante 60, as cotas 0/60 e 40/20 transferem
+  15 e 20. Sem exclusão, as duas transferem a metade
+  (`leiturasDaPartilhaDivergem`).
+- **Municípios.** O § 11 os nomeia; a transferência obrigatória do § 12 nomeia
+  Estados e o Distrito Federal (`paragrafo12NaoNomeiaMunicipio`).
+- **Arredondamento do art. 140.** Não há regra no texto. Superávit de uma
+  unidade em 2029: a fração exata é 10%, o piso é 0 e o teto é 1
+  (`leiturasDeArredondamentoDivergem`).
 
 Há caminho válido de emenda (`existeCaminhoValido`): iniciativa do Presidente,
 sem regime excepcional, 308 e 308 na Câmara, 49 e 49 no Senado, sem cláusula
@@ -171,36 +191,45 @@ o art. 2º, § 3º, da LINDB, com premissas nomeadas, vigência e uma ledger. A
 ideia de separar texto, instituição e interpretação, e de auditar de qual
 premissa cada teorema depende, vem desse desenho. O código daqui não foi copiado.
 
-Este recorte cobre o art. 60 inteiro, os arts. 1º a 4º e os incisos LXI e LXII
-do art. 5º, com predicados decidíveis e leituras em tipos enumerados. Não adota
+Este recorte cobre o art. 60 inteiro, os arts. 1º a 4º, os incisos LXI e LXII
+do art. 5º e o art. 140 do ADCT, com o art. 144, §§ 11 e 12, e o art. 6º da
+EC n.º 142, com predicados decidíveis e leituras em tipos enumerados. Não adota
 uma leitura por axioma. Não axiomatiza 513 como teto do art. 45: o consolidado
 obtido em 8 de dezembro de 2026 não escreve esse número. Não depende do Leizilla.
 
 ## Próximos artigos
 
-1. **ADCT, art. 140**, incluído pela EC n.º 142. O texto já foi lido na página
-   da emenda: 10% do superávit do Fundo Social, com vigência à proporção de
-   1/3 ao ano a partir de 2027 e integralidade em 2029. A conta é exata e o
-   prazo é numérico.
-2. **Art. 5º, LXV a LXVIII.** Fecham o grupo da prisão: relaxamento imediato,
+1. **Art. 5º, LXV a LXVIII.** Fecham o grupo da prisão: relaxamento imediato,
    liberdade provisória, prisão civil e habeas corpus.
-3. **Art. 57, §§ 1º a 8º.** Dão calendário à "sessão legislativa" do art. 60, § 5º,
+2. **Art. 57, §§ 1º a 8º.** Dão calendário à "sessão legislativa" do art. 60, § 5º,
    hoje um identificador.
-4. **Art. 18, §§ 2º a 4º.** Criação e desmembramento de entes, com plebiscito.
+3. **Art. 18, §§ 2º a 4º.** Criação e desmembramento de entes, com plebiscito.
    Dão conteúdo operacional à forma federativa do art. 60, § 4º, I.
-5. **Art. 14, §§ 1º a 9º.** O calendário eleitoral é o lugar natural para
+4. **Art. 14, §§ 1º a 9º.** O calendário eleitoral é o lugar natural para
    decidir se "voto periódico" ganha critério sem leitura extra.
-6. **Art. 5º, XLVI-A, LXXX e LXXXI**, da EC n.º 142. São o trecho novo do
+5. **Art. 5º, XLVI-A, LXXX e LXXXI**, da EC n.º 142. São o trecho novo do
    art. 5º e conversam com o LXI e com o § 4º, IV, do art. 60.
-7. **Lei Complementar n.º 78/1993**, quando o texto oficial for obtido, para
+6. **Lei Complementar n.º 78/1993**, quando o texto oficial for obtido, para
    o parâmetro 513 deixar de ser externo ao art. 45.
 
 ## Limitações
 
-O modelo avalia cada proposta num instante. Não há linha do tempo em que o
-regime excepcional começa no meio dos turnos. "Matéria", "tendente a abolir" e
-"flagrante delito" entram como classificação externa. O art. 45, § 2º, foi
-transcrito e não altera o parâmetro 513: um Território, se existisse, elegeria
-quatro deputados por esse parágrafo. O verificador de remissão distingue
+O modelo do art. 60 avalia cada proposta num instante. Não há linha do tempo em
+que o regime excepcional começa no meio dos turnos. "Matéria", "tendente a
+abolir" e "flagrante delito" entram como classificação externa. O art. 45, § 2º,
+foi transcrito e não altera o parâmetro 513: um Território, se existisse,
+elegeria quatro deputados por esse parágrafo. O verificador de remissão distingue
 destino formalizado, destino visto na página e destino ausente deste recorte.
 Ausente não significa revogado.
+
+O art. 140 do ADCT é função do exercício. A proporção é monótona
+(`fracaoAplicada_monotona`), não passa de 10% (`fracaoAplicada_naoExcedeDezPorCento`),
+é zero antes de 2027 (`fracaoAplicada_zeroAntesDe2027`) e é os 10% de 2029 em
+diante (`fracaoAplicada_integralDesde2029`). O montante normativo é a fração
+(`montanteEquivalenteSemResto`). O superávit apurado, a cota de cada fundo e as
+despesas excluídas do Fundo Penitenciário Nacional entram como dados. A página
+`https://www.planalto.gov.br/ccivil_03/constituicao/adct.htm` respondeu 404; o
+ADCT foi lido no consolidado e conferido com a EC n.º 142. O art. 71 do ADCT
+institui outro fundo, o Fundo Social de Emergência. O art. 140 aponta a Lei
+nº 12.351, de 2010. Os arts. 76, § 6º, e 139 do ADCT, também alterados ou
+incluídos pela EC n.º 142, não são citados pelo art. 140 e ficaram de fora.

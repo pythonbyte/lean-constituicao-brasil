@@ -26,6 +26,11 @@ def art (artigo : String) (paragrafo : Option String := none)
     (inciso : Option String := none) (alinea : Option String := none) : DispositivoId :=
   { artigo, paragrafo, inciso, alinea }
 
+/-- Artigo do Ato das Disposições Constitucionais Transitórias. O `ato` separa do art. homônimo da parte permanente. -/
+def adct (artigo : String) (paragrafo : Option String := none)
+    (inciso : Option String := none) (alinea : Option String := none) : DispositivoId :=
+  { ato := "ADCT", artigo, paragrafo, inciso, alinea }
+
 def DispositivoId.rotulo (d : DispositivoId) : String :=
   let paragrafo := d.paragrafo.elim "" fun p => " § " ++ p
   let inciso := d.inciso.elim "" fun i => " " ++ i
@@ -46,10 +51,10 @@ structure Proveniencia where
   deriving DecidableEq, Repr
 
 def prov (dispositivo : DispositivoId) (texto : String) (operacional : Bool := true)
-    (nomeLean : String := "") : Proveniencia where
+    (nomeLean : String := "") (url : String := Fonte.urlConsolidada) : Proveniencia where
   dispositivo := dispositivo
   texto := texto
-  url := Fonte.urlConsolidada
+  url := url
   recuperadoEm := Fonte.recuperadoEm
   operacional := operacional
   nomeLean := nomeLean
