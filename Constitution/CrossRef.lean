@@ -7,6 +7,7 @@ como revogado: o corpus inteiro não está no projeto.
 import Constitution.Art60
 import Constitution.Principles
 import Constitution.Rights.Prisao
+import Constitution.ADCT.Art140
 
 set_option autoImplicit false
 
@@ -18,9 +19,11 @@ open Constitution.Apoio
 open Constitution.Art60
 open Constitution.Principles
 open Constitution.Rights.Prisao
+open Constitution.ADCT.Art140
 
 def proveniencias : List Proveniencia :=
-  provenienciasArt60 ++ provenienciasPrincipios ++ provenienciasPrisao ++ provenienciasApoio
+  provenienciasArt60 ++ provenienciasPrincipios ++ provenienciasPrisao ++
+    provenienciasApoio ++ provenienciasArt140
 
 def modelados : List DispositivoId :=
   proveniencias.map fun p => p.dispositivo
@@ -94,6 +97,48 @@ def refLeiComplementarDoArtigo45 : Referencia where
   tipo := .externa
   nota := "O § 1º remete a lei complementar sem número. A nota editorial aponta a LC 78/1993, que não foi obtida."
 
+def refArt140Lei12351 : Referencia where
+  origem := idCaput
+  destino := idLei12351
+  tipo := .externa
+  nota := "O caput identifica o Fundo Social pela Lei nº 12.351, de 22 de dezembro de 2010, sem citar artigo dessa lei."
+
+def refArt140Par11 : Referencia where
+  origem := idCaput
+  destino := idArt144Par11
+  tipo := .textual
+  nota := "O caput destina o montante aos fundos de que trata o § 11 do art. 144."
+
+def refArt140Par1Par12 : Referencia where
+  origem := idPar1
+  destino := idArt144Par12
+  tipo := .textual
+  nota := "O § 1º aplica ao montante a transferência obrigatória do § 12 do art. 144."
+
+def refArt144Par12iPar11 : Referencia where
+  origem := idArt144Par12i
+  destino := idArt144Par11
+  tipo := .textual
+  nota := "O inciso I cita o Fundo Nacional de Segurança Pública, de que trata o § 11."
+
+def refArt144Par12iiPar11 : Referencia where
+  origem := idArt144Par12ii
+  destino := idArt144Par11
+  tipo := .textual
+  nota := "O inciso II cita o Fundo Penitenciário Nacional, de que trata o § 11."
+
+def refArt140Vigencia : Referencia where
+  origem := idPar2
+  destino := idEc142Art6
+  tipo := .semantica
+  nota := "O § 2º não cita o art. 6º da EC n.º 142. Os dois falam de vigência: a emenda, na data da publicação; o caput, por exercício, de 2027 a 2029."
+
+def refArt144Par11Lei : Referencia where
+  origem := idArt144Par11
+  destino := idLeiNaoNomeada
+  tipo := .externa
+  nota := "O § 11 diz na forma da lei e não indica o diploma. Não é a Lei nº 12.351."
+
 /-- Fixture. Não é dispositivo da Constituição. Serve para o verificador acusar alvo ausente. -/
 def refFicticia : Referencia where
   origem := art "60" (some "2")
@@ -105,7 +150,9 @@ def referenciasDoRecorte : List Referencia := [
   refArt32par2Art77, refArt32par3Art27,
   refPetreaFormaParaArtigo1, refPetreaFormaParaArtigo18, refPetreaVotoParaArtigo14,
   refPetreaSeparacao, refPetreaDireitos, refPar5Sessao,
-  refDefinidosEmLei, refLeiComplementarDoArtigo45
+  refDefinidosEmLei, refLeiComplementarDoArtigo45,
+  refArt140Lei12351, refArt140Par11, refArt140Par1Par12,
+  refArt144Par12iPar11, refArt144Par12iiPar11, refArt140Vigencia, refArt144Par11Lei
 ]
 
 def textuais : List Referencia :=
@@ -128,14 +175,27 @@ theorem leiDaExcecaoMilitarNaoEDispositivoDestaConstituicao :
 theorem fixtureAusenteDoRecorte :
     statusDe modelados vistos refFicticia = .destinoAusenteDoRecorte := rfl
 
-theorem haDuasCitacoesTextuaisNoRecorte : textuais.length = 2 := rfl
+theorem haSeisCitacoesTextuaisNoRecorte : textuais.length = 6 := rfl
+
+theorem citacoesDoArt140EstaoFormalizadas :
+    statusDe modelados vistos refArt140Par11 = .resolvida ∧
+    statusDe modelados vistos refArt140Par1Par12 = .resolvida ∧
+    statusDe modelados vistos refArt144Par12iPar11 = .resolvida ∧
+    statusDe modelados vistos refArt144Par12iiPar11 = .resolvida ∧
+    statusDe modelados vistos refArt140Vigencia = .resolvida ∧
+    statusDe modelados vistos refArt140Lei12351 = .externa ∧
+    statusDe modelados vistos refArt144Par11Lei = .externa := by
+  fecha
+
+def urlDoRecorte (u : String) : Bool :=
+  u == Constitution.Fonte.urlConsolidada || u == Constitution.Fonte.urlEmenda142
 
 def provenienciasBemFormadas : Bool :=
   proveniencias.all fun p =>
     p.texto != "" &&
       (p.operacional == false || p.nomeLean != "") &&
         p.recuperadoEm == Constitution.Fonte.recuperadoEm &&
-          p.url == Constitution.Fonte.urlConsolidada
+          urlDoRecorte p.url
 
 set_option maxRecDepth 8192 in
 theorem provenienciasTemTextoEData : provenienciasBemFormadas = true := rfl

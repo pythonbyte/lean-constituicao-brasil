@@ -49,11 +49,25 @@ O art. 60 foi conferido, no mesmo dia, com o RTF do Senado em
 "Assembléias". O RTF quebra algumas palavras na margem; a comparação
 usou o texto já juntado. A página do normas.leg.br em HTML exigia
 JavaScript e não devolveu o articulado.
+
+O art. 140 do ADCT e os §§ 11 e 12 do art. 144 trazem nota de inclusão
+pela EC n.º 142. O art. 6º da emenda, sobre a data da publicação, está
+em `urlEmenda142` e não no consolidado. `urlAdctSeparada` respondeu 404;
+o ADCT foi lido no fim de `urlConsolidada` e o art. 140 foi conferido
+com a página da emenda.
 -/
 
 /-- A lei complementar citada na nota editorial do art. 45, § 1º. -/
 def urlLeiComplementar78 : String :=
   "https://www.planalto.gov.br/ccivil_03/LEIS/LCP/Lcp78.htm"
+
+/--
+Página pedida só para o ADCT. Em 2026-12-08 o portal respondeu 404.
+O ADCT usado está no fim de `urlConsolidada`. O art. 140 foi conferido
+com `urlEmenda142`: o enunciado é o mesmo.
+-/
+def urlAdctSeparada : String :=
+  "https://www.planalto.gov.br/ccivil_03/constituicao/adct.htm"
 
 /-
 A obtenção de `urlLeiComplementar78` falhou em 2026-12-08 (curl, resposta
@@ -84,7 +98,21 @@ def notasEditoriais : List NotaEditorial := [
   { dispositivo := "CF/88 art. 57, caput"
     textoNaPagina := "(Redação dada pela Emenda Constitucional nº 50, de 2006)" },
   { dispositivo := "CF/88 art. 32, § 4º"
-    textoNaPagina := "(Redação dada pela Emenda Constitucional nº 104, de 2019)" }
+    textoNaPagina := "(Redação dada pela Emenda Constitucional nº 104, de 2019)" },
+  { dispositivo := "ADCT art. 140"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "ADCT art. 140, § 1º"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "ADCT art. 140, § 2º"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "CF/88 art. 144, § 11"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "CF/88 art. 144, § 12"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "CF/88 art. 144, § 12, I"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" },
+  { dispositivo := "CF/88 art. 144, § 12, II"
+    textoNaPagina := "(Incluído pela Emenda Constitucional nº 142, de 2026)" }
 ]
 
 end Constitution.Fonte

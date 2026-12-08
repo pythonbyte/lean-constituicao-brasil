@@ -4,6 +4,7 @@ import Constitution.Apoio
 import Constitution.Art60
 import Constitution.Principles
 import Constitution.Rights.Prisao
+import Constitution.ADCT.Art140
 import Constitution.CrossRef
 import Constitution.Issues
 import Constitution.AxiomAudit
